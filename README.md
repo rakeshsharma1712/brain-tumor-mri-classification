@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="images/project-cover.png"
+       alt="Brain Tumor MRI Classification"
+       width="100%">
+</p>
 
 # Brain Tumor Classification using Deep Learning
 
