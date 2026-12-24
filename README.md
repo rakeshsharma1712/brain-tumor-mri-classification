@@ -283,7 +283,7 @@ The saved ResNet18 model can be used to classify an individual MRI image.
 Run:
 
 ```bash
-python predict.py --image "data/Testing/glioma/Te-gl_1.jpg"
+python predict.py --image "data/Testing/glioma/Te-gl_105.jpg"
 ```
 
 The prediction script returns:
@@ -295,14 +295,14 @@ The prediction script returns:
 Example output format:
 
 ```text
-Predicted Class: glioma
-Confidence: 95.25%
+Predicted Class : glioma
+Confidence      : 99.71%
 
 Class Probabilities:
-glioma: 95.25%
-meningioma: 2.10%
-notumor: 1.25%
-pituitary: 1.40%
+glioma      : 99.71%
+meningioma  : 0.29%
+notumor     : 0.00%
+pituitary   : 0.00%
 ```
 
 The values above illustrate the output format only; actual predictions depend on the input image.
