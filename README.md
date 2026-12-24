@@ -344,8 +344,6 @@ For GPU-based training, Google Colab with a compatible CUDA-enabled PyTorch envi
 
 ## 11. API Deployment
 
-**Status: Planned**
-
 The next deployment stage is to expose the trained model through a REST API using FastAPI.
 
 Planned API functionality:
