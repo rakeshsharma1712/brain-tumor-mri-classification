@@ -1,0 +1,12 @@
+{
+    "model": "ResNet18",
+    "validation_accuracy": 0.9857,
+    "testing_accuracy": 0.945625,
+    "testing_accuracy_percentage": 94.5625,
+    "total_test_images": 1600,
+    "correct_predictions": 1513,
+    "incorrect_predictions": 87,
+    "macro_precision": 0.9493025207027357,
+    "macro_recall": 0.9456249999999999,
+    "macro_f1_score": 0.9441869346265332
+}

@@ -1,0 +1,18 @@
+{
+    "architecture": "ResNet18",
+    "pretrained": "ImageNet",
+    "num_classes": 4,
+    "class_to_idx": {
+        "glioma": 0,
+        "meningioma": 1,
+        "notumor": 2,
+        "pituitary": 3
+    },
+    "input_size": [
+        224,
+        224
+    ],
+    "validation_checkpoint_selection": "Minimum validation loss",
+    "preprocessing_transform": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "testing_dataset_size": 1600
+}

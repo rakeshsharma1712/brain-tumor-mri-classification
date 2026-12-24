@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+torchvision==0.29.2+cpu
+numpy==2.3.3
+Pillow==11.3.0
+scikit-learn
+fastapi
+uvicorn[standard]
+python-multipart
