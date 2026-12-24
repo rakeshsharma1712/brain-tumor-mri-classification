@@ -342,67 +342,154 @@ For GPU-based training, Google Colab with a compatible CUDA-enabled PyTorch envi
 
 ---
 
-## 11. API Deployment
 
-The next deployment stage is to expose the trained model through a REST API using FastAPI.
+## 11. API Deployment – FastAPI
 
-Planned API functionality:
+A REST API was developed using FastAPI to serve the trained ResNet18 brain tumor classification model.
 
-| Endpoint | Method | Purpose |
+### API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| `/` | GET | Application status |
-| `/health` | GET | Health check |
-| `/predict` | POST | MRI image classification |
+| GET | `/` | API welcome/status message |
+| GET | `/health` | Health check and model status |
+| POST | `/predict` | Upload MRI image and get prediction |
 
-The API will accept an MRI image and return the predicted class, confidence score, and class probabilities.
+### Prediction Capabilities
 
----
+- Accepts MRI images through file upload.
+- Loads the trained ResNet18 model checkpoint.
+- Preprocesses the uploaded image.
+- Classifies images into four categories:
+  - Glioma
+  - Meningioma
+  - No Tumor
+  - Pituitary
+- Returns the predicted class, confidence score, and class-wise probabilities.
+
+### Health Check Response
+
+The API health endpoint returned the following response during testing:
+
+```json
+{
+  "status": "healthy",
+  "model": "ResNet18",
+  "device": "cpu"
+}
+```
+
+**Technologies:** Python, FastAPI, Uvicorn, PyTorch.
 
 ## 12. Docker Deployment
 
-**Status: Planned**
+The FastAPI application was successfully containerized and tested using Docker.
 
-The application will be containerized using Docker.
+### Docker Image Configuration
 
-Planned commands:
+| Configuration | Value |
+|---|---|
+| Docker Image | `brain-tumor-api:v1` |
+| Container Name | `brain-tumor-container` |
+| Container Port | `8000` |
+| Application Port | `8000` |
 
 ### Build Docker Image
 
-```bash
+Run from the project root:
+
+```powershell
 docker build -t brain-tumor-api:v1 .
 ```
 
 ### Run Docker Container
 
-```bash
+```powershell
 docker run -d -p 8000:8000 --name brain-tumor-container brain-tumor-api:v1
 ```
 
-### Verify Container
+### Test the API
 
-```bash
-docker ps
+Swagger documentation:
+
+```text
+http://localhost:8000/docs
 ```
 
-The API will be tested locally through the containerized application.
+Health check:
 
----
+```text
+http://localhost:8000/health
+```
 
-## 13. Cloud Deployment – AWS
+The Docker container was successfully tested with the FastAPI application and trained ResNet18 model.
 
-**Status: Planned**
+## 13. Cloud Deployment – AWS ECS and ECR
 
-The cloud deployment stage will use AWS services.
+The Brain Tumor MRI Classification API was successfully deployed and tested on AWS using Amazon Elastic Container Registry (ECR) and Amazon ECS Express.
 
-Proposed architecture:
+### AWS Deployment Configuration
 
-- Amazon ECR for Docker image storage.
-- Amazon ECS for container deployment.
-- CloudWatch for application logs and monitoring.
+| Configuration | Value |
+|---|---|
+| Cloud Provider | Amazon Web Services |
+| AWS Region | Asia Pacific (Mumbai) – `ap-south-1` |
+| Container Registry | Amazon ECR |
+| Container Service | Amazon ECS Express |
+| ECR Repository | `brain-tumor-api` |
+| Docker Image Tag | `v1` |
+| ECS Service | `brain-tumor-api-d7cd` |
+| Container Port | `8000` |
 
-The API will be exposed through a cloud endpoint after successful deployment and testing.
+### Amazon ECR Image
 
----
+The Docker image was successfully built, tagged, and pushed to Amazon ECR.
+
+```text
+203535410101.dkr.ecr.ap-south-1.amazonaws.com/brain-tumor-api:v1
+```
+
+### Cloud Deployment Verification
+
+The AWS-hosted API was successfully tested:
+
+- Public API endpoint responded successfully.
+- Health endpoint returned `healthy`.
+- ResNet18 model loaded successfully on CPU.
+- MRI image upload and prediction were tested successfully.
+- A meningioma MRI image was correctly classified as `meningioma` with 93% confidence.
+
+### AWS Deployment – Video Demonstration
+
+A video recording of the AWS deployment and testing process is available in this repository.
+
+**[Watch AWS Deployment Testing](videos/aws-deployment-testing.mp4)**
+
+The demonstration covers:
+
+- AWS ECS Express deployment.
+- Docker image deployment using Amazon ECR.
+- Public API health check.
+- MRI image upload through the prediction API.
+- Brain tumor classification result from the deployed ResNet18 model.
+
+### AWS Resource Cleanup
+
+After successful deployment and testing, AWS runtime resources were removed to avoid ongoing infrastructure costs.
+
+Cleanup activities included:
+
+- ECS Express service deleted.
+- Associated CloudWatch log group deleted.
+- ECS task definition deregistered.
+- Amazon ECR repository and Docker image retained.
+
+### Deployment Status
+
+**Successfully deployed and tested.** The AWS runtime resources were subsequently removed after verification. The ECR repository and Docker image were retained for future deployment.
+
+The video demonstration is preserved in the GitHub repository as deployment evidence.
+
 
 ## 14. Reproducibility and Model Artifacts
 
