@@ -215,7 +215,6 @@ Capstone1_MRI_Brain/
 
 **Note:** The dataset is excluded from GitHub because of its size. Users can download it separately from Kaggle.
 
-Additional files such as `Dockerfile`, API source code, and deployment configuration will be added as the deployment phase is completed.
 
 ---
 
@@ -524,9 +523,9 @@ The training-validation split uses SHA256-based image grouping and a fixed rando
 | Image Processing | Pillow |
 | Development | VS Code, Google Colab |
 | Version Control | Git, GitHub |
-| API | FastAPI (planned) |
-| Containerization | Docker (planned) |
-| Cloud | AWS (planned) |
+| API | FastAPI |
+| Containerization | Docker |
+| Cloud | AWS (ECR, ECS Express) |
 
 ---
 
@@ -538,7 +537,6 @@ The training-validation split uses SHA256-based image grouping and a fixed rando
 - Add automated API test coverage.
 - Improve model explainability using Grad-CAM.
 - Add CI/CD automation for model and API deployment.
-- Complete container and cloud deployment.
 
 ---
 
