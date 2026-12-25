@@ -243,6 +243,9 @@ Windows:
 python -m venv brain_env
 
 brain_env\Scripts\activate
+
+In case of error, bypass using below command:
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
 ```
 
 ### Install Dependencies
